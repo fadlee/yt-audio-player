@@ -1,31 +1,24 @@
-import { useState } from 'react'
-import './App.css'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { YouTubeAudioPlayer } from "./components/youtube-audio-player";
+import { ThemeToggle } from "./components/theme-toggle";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href='https://vitejs.dev' target='_blank'>
-          <img src={viteLogo} className='logo' alt='Vite logo' />
-        </a>
-        <a href='https://react.dev' target='_blank'>
-          <img src={reactLogo} className='logo react' alt='React logo' />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className='card'>
-        <button onClick={() => setCount(count => count + 1)}>count is {count}</button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+    <div className="min-h-screen p-4 sm:p-8 pb-24 sm:pb-32 bg-gradient-to-br from-background to-muted/20">
+      <div className="max-w-2xl mx-auto mb-6 sm:mb-8">
+        <div className="flex items-center justify-between mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold">
+            YouTube Audio Player
+          </h1>
+          <ThemeToggle />
+        </div>
+        <p className="text-sm sm:text-base text-muted-foreground">
+          Create your playlist by pasting YouTube links below. Click on any
+          track to play.
         </p>
       </div>
-      <p className='read-the-docs'>Click on the Vite and React logos to learn more</p>
-    </>
-  )
+      <YouTubeAudioPlayer />
+    </div>
+  );
 }
 
-export default App
+export default App;
